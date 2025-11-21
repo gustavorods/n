@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Músicas - Site do Gustav</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff69b4;
+            --light-pink: #ffb6c1;
+            --dark-bg: #1a1a1a;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --text-color: #ffffff;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #070f35;
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-color);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .hamburger.active div:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active div:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active div:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: left 0.3s ease;
+            z-index: 999;
+        }
+
+        nav.active {
+            left: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        nav ul li {
+            margin: 20px 0;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        nav ul li a:hover::before {
+            left: 100%;
+        }
+
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        main {
+            margin-top: 100px;
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .titulo {
+            font-size: 3em;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary-pink), var(--light-pink), #ff1493);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+            text-align: center;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .texto-base {
+            font-size: 1.2em;
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 50px;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .carousel-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-item p {
+            font-size: 1.1em;
+            font-weight: 500;
+            text-align: center;
+            color: var(--text-color);
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--text-color);
+            font-size: 2em;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .carousel-nav:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .indicator.active {
+            background: var(--primary-pink);
+        }
+
+        @media (max-width: 768px) {
+            .titulo {
+                font-size: 2.5em;
+            }
+            .texto-base {
+                font-size: 1em;
+            }
+            .carousel-item img {
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <nav id="nav">
+            <ul>
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./music.html">Músicas</a></li>
+                <li><a href="./textos.html">Frases</a></li>
+                <li><a href="./dedicatoria.html">Dedicatória</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="titulo">Frases</h1>
+        <p class="texto-base">
+        Talvez você não tenha entendido o quanto eu amo essa mulher, ela é a minha inpiração, meu sorriso, minha alegria, o amor da minha vida, eu amo <b>TANTO</b> ela.
+
+        <br><br>
+
+        Aqui vai algumas frases soltas do quanto amo ela:
+            <br>
+            <br>
+        </p>
+        <div class="carousel">
+            <div class="carousel-container" id="carousel-container">
+                <!-- Item 1 -->
+                <div class="carousel-item">
+                <img src="./images/1.png" alt="Música 1">
+                </div>
+
+                <!-- Item 2 -->
+                <div class="carousel-item">
+                <img src="./images/2.png" alt="Música 2">
+                </div>
+
+                <!-- Item 3 -->
+                <div class="carousel-item">
+                <img src="./images/3.png" alt="Música 3">
+                </div>
+
+                <!-- Item 4 -->
+                <div class="carousel-item">
+                <img src="./images/4.png" alt="Música 4">
+                </div>
+
+                <!-- Item 5 -->
+                <div class="carousel-item">
+                <img src="./images/5.png" alt="Música 5">
+                </div>
+
+                <!-- Item 6 -->
+                <div class="carousel-item">
+                <img src="./images/6.png" alt="Música 6">
+                </div>
+
+                <!-- Item 7 -->
+                <div class="carousel-item">
+                <img src="./images/7.png" alt="Música 7">
+                </div>
+
+                <!-- Item 8 -->
+                <div class="carousel-item">
+                <img src="./images/8.png" alt="Música 8">
+                </div>
+
+                <!-- Item 9 -->
+                <div class="carousel-item">
+                <img src="./images/9.png" alt="Música 9">
+                </div>
+
+                <!-- Item 10 -->
+                <div class="carousel-item">
+                <img src="./images/10.png" alt="Música 10">
+                </div>
+
+                <!-- Item 11 -->
+                <div class="carousel-item">
+                <img src="./images/11.png" alt="Música 11">
+                </div>
+
+                <!-- Item 12 -->
+                <div class="carousel-item">
+                <img src="./images/12.png" alt="Música 12">
+                </div>
+
+                <!-- Item 13 -->
+                <div class="carousel-item">
+                <img src="./images/13.png" alt="Música 13">
+                </div>
+            </div>
+            <button class="carousel-nav prev" id="prev">&lt;</button>
+            <button class="carousel-nav next" id="next">&gt;</button>
+        </div>
+        <div class="carousel-indicators" id="indicators"></div>
+    </main>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+        const carouselContainer = document.getElementById('carousel-container');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        const indicators = document.getElementById('indicators');
+
+        let currentIndex = 0;
+        const items = document.querySelectorAll('.carousel-item');
+        const totalItems = items.length;
+
+        // Criar indicadores
+        for (let i = 0; i < totalItems; i++) {
+            const indicator = document.createElement('div');
+            indicator.classList.add('indicator');
+            if (i === 0) indicator.classList.add('active');
+            indicator.addEventListener('click', () => goToSlide(i));
+            indicators.appendChild(indicator);
+        }
+
+        const indicatorDots = document.querySelectorAll('.indicator');
+
+        function updateCarousel() {
+            carouselContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+            indicatorDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateCarousel();
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex > 0) ? currentIndex - 1 : totalItems - 1;
+            updateCarousel();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex < totalItems - 1) ? currentIndex + 1 : 0;
+            updateCarousel();
+        });
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            nav.classList.toggle('active');
+        });
+
+        nav.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A') {
+                hamburger.classList.remove('active');
+                nav.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

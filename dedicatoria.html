@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Músicas - Site do Gustav</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff69b4;
+            --light-pink: #ffb6c1;
+            --dark-bg: #1a1a1a;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --text-color: #ffffff;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #070f35;
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-color);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        .hamburger.active div:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active div:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active div:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: left 0.3s ease;
+            z-index: 999;
+        }
+
+        nav.active {
+            left: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        nav ul li {
+            margin: 20px 0;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        nav ul li a:hover::before {
+            left: 100%;
+        }
+
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        main {
+            margin-top: 100px;
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .titulo {
+            font-size: 3em;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary-pink), var(--light-pink), #ff1493);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+            text-align: center;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .texto-base {
+            font-size: 1.2em;
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 50px;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .carousel-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-item p {
+            font-size: 1.1em;
+            font-weight: 500;
+            text-align: center;
+            color: var(--text-color);
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--text-color);
+            font-size: 2em;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .carousel-nav:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .indicator.active {
+            background: var(--primary-pink);
+        }
+
+        .eu_te_amo {
+            font-size: 3em;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary-pink), var(--light-pink), #ff1493);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .titulo {
+                font-size: 2.5em;
+            }
+            .eu_te_amo {
+                font-size: 2.5em;
+            }
+            .texto-base {
+                font-size: 1em;
+            }
+            .carousel-item img {
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <nav id="nav">
+            <ul>
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./music.html">Músicas</a></li>
+                <li><a href="./textos.html">Frases</a></li>
+                <li><a href="./dedicatoria.html">Dedicatória</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="titulo">Dedicatória</h1>
+        <p class="texto-base">
+            Amor, nesse texto que eu te escrevo, quero que tenha isso em mente durante todo ele: <b>EU TE AMO </b>
+
+
+            <br>
+            <br>
+
+            Enquanto faço esse site pra você, eu estava escutando Água-Viva da ANAVITÓRIA, e eu chorei, 
+            não chorei pela música, <b>chorei por imaginar uma vida sem você </b>, 
+            chorei porque você se tornou uma <b>parte essencial de mim</b>, chorei porque sem você eu fico 
+            incompleto, fico sem rumo. Você é uma pessoa tão importante pra mim, que 
+            <b>uma vida sem você é aterrorizante</b>, amor.
+
+            <br> <br>
+            
+            <b>Amor, você é uma mulher tão perfeita, tão incrível, eu te amo muito, você é o amor da minha vida, 
+            eu amo cada pedacinho seu.</b>
+            
+            <br><br>
+            Eu sei que não tenho sido um namorado perfeito, mas eu sempre tento por ti, 
+            <b>eu sempre sempre vou fazer de tudo por nós</b>, sempre melhorando, 
+            não importa quantas vezes eu falhe, nunca vou cair e ficar lá, 
+            sempre vou cair, levantar e melhorar por você.
+
+            <b>Me desculpa pelos meus erros</b>, meus defeitos, por tudo que tenho feito de errado, 
+            <b>nunca</b> vou fazer algo com a intenção de te machucar ou de te deixar mal, amor, absolutamente tudo 
+            que faço é pensando em você, no seu <b>sorriso</b>, no seu <b>bem-estar</b>, na sua <b>felicidade</b>.
+
+            <br><br>
+            <b>Você é a mulher que mudou completamente a minha vida</b>, você deixa tudo <b>mais leve</b>, 
+            <b>mais calmo</b>, <b>mais bonito</b>, você é <b>meu porto seguro</b>, e <b></b>.
+
+            Você é tão perfeita, meu amor, que eu escrevo, escrevo e parece que nenhuma palavra que sai 
+            é o suficiente para descrever a sua 🌟<b>PERFEIÇÃO</b>🌟.
+            
+            <br><br>
+            Eu <b>sou inteiro seu</b>, meu amor, eu <b>sou completamente seu</b>, por favor, meu amor, 
+            <b>não larga minha mão, 
+            que eu NUNCA vou largar a sua.</b>
+            <br><br>
+            
+            Eu me impressiono com o quanto você é <b>incrível</b>, <b>forte</b> e <b>intensa</b>.
+
+            Você me conta sua história e eu fico: 
+
+            <br><br>
+            <i>"caraca, como ela passou por tudo isso e consegue ser essa pessoa incrível?"</i>
+            <br><br>
+
+            Muita coisa te afetou, muita coisa te machucou e a vida foi cruel contigo, e 
+            <b>tudo que quero é poder deixar as coisas mais leves e calmas pra ti, meu amor.</b>
+
+            Tudo que quero é poder pegar cada pedacinho que a vida quebrou de ti e <b>te ajudar a colar</b>.
+            <br>
+            <b>Ser seu porto seguro.</b>
+            
+            <br><br>
+            E se um dia algo ruim acontecer, eu <b>vou estar contigo</b>, <b>sempre do seu lado</b>, <b>sempre perto de ti</b>, 
+            porque <b>tudo que quero é você</b>. Você é a parte mais importante da minha vida, <b>você é minha vida</b>.
+            <br><br>
+
+            <b>Eu sou COMPLETAMENTE apaixonado por você.</b>
+
+            <br>
+            <br>
+
+            <b>Muito obrigado, amor. Muito obrigado por ser essa mulher incrível, por sempre estar do meu lado, 
+            por sempre ser a minha companhia mais leal.</b>
+            
+            <br><br>
+            Eu me lembro daquele trecho da música:
+
+            <br><br>
+
+            <i>
+                "
+                Ai, amor <br>
+                Será que tu divide a dor<br>
+                Do teu peito cansado<br>
+                Com alguém que não vai te sarar?"<br>
+                <br><br>
+            </i>
+
+            E tudo que desejo nessa vida é <b>poder te sarar</b>, meu amor, desejo que despeje em mim a dor do seu 
+            peito cansado, <b>para que eu possa te ajudar a sarar</b>.
+
+            <br><br>
+
+           <b> Não quero que nosso amor termine em músicas como "Depois"</b>, eu quero que nosso amor seja pra <b>♾️SEMPRE♾️</b>, 
+            que comece e <b>nunca termine</b>, que soe <b>da mesma forma como soa "velha infancia"</b>.
+            
+            <br><br>
+            Amor, você é <b>tudo</b> pra mim, a <b>minha maior preciosidade</b>,
+            <br><br>
+            <b>Eu te amo tanto, meu amor ❤️</b>
+            <br><br>
+            <b>Eu te prometo TUDO de mim, sempre, sempre o meu melhor.</b>
+            
+            <br><br>
+
+            Cada dia que passa eu <b>me apaixono cada vez mais por você</b>, e meu amor por ti cresceu tanto, 
+            que nem em palavras eu consigo descrever.
+
+            <br><br>
+            Então aqui, pra finalizar, eu lhe deixo o <b>meu mais amoroso</b>, <b>quente</b>, <b>sincero</b>, <b>honesto</b>, <b>carinhoso</b>:
+
+            <br><br>
+            <b class="eu_te_amo">💕EU TE AMO💕</b>
+        </p>
+
+        <div class="carousel">
+            <div class="carousel-container" id="carousel-container">
+                <!-- Item 1 -->
+                <div class="carousel-item">
+                    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/2yeI0FRWd1sqGpHEUc5DFm?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <p>Não quero que nossa história seja como essa música</p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="carousel-item">
+                    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/1mSxbLW7fKABfeY4lGpg0E?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                    <p>Quero que nossa história seja como essa música❤️</p>
+                </div>
+            </div>
+            <button class="carousel-nav prev" id="prev">&lt;</button>
+            <button class="carousel-nav next" id="next">&gt;</button>
+        </div>
+        <div class="carousel-indicators" id="indicators"></div>
+    </main>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+        const carouselContainer = document.getElementById('carousel-container');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        const indicators = document.getElementById('indicators');
+
+        let currentIndex = 0;
+        const items = document.querySelectorAll('.carousel-item');
+        const totalItems = items.length;
+
+        // Criar indicadores
+        for (let i = 0; i < totalItems; i++) {
+            const indicator = document.createElement('div');
+            indicator.classList.add('indicator');
+            if (i === 0) indicator.classList.add('active');
+            indicator.addEventListener('click', () => goToSlide(i));
+            indicators.appendChild(indicator);
+        }
+
+        const indicatorDots = document.querySelectorAll('.indicator');
+
+        function updateCarousel() {
+            carouselContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+            indicatorDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentIndex);
+            });
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateCarousel();
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex > 0) ? currentIndex - 1 : totalItems - 1;
+            updateCarousel();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex < totalItems - 1) ? currentIndex + 1 : 0;
+            updateCarousel();
+        });
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            nav.classList.toggle('active');
+        });
+
+        nav.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A') {
+                hamburger.classList.remove('active');
+                nav.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
